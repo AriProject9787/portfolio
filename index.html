@@ -176,6 +176,14 @@
 
         gtag('config', 'G-C57E30Y46J');
     </script>
+    <!-- Microsoft Clarity Analytics -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "zjpxw3xhsh");
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -549,6 +557,14 @@
                     </a>
                     <a href="#contact" onclick="closeMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:text-cyan-400 hover:bg-slate-900/80 transition-all border border-transparent hover:border-slate-800">
                         <span class="flex items-center gap-3"><i class="fa-solid fa-envelope text-emerald-400 w-5"></i> Contact Form</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>
+                    </a>
+                    <a href="privacy.html" onclick="event.preventDefault(); closeMobileDrawer(); openPrivacyModal();" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:text-cyan-400 hover:bg-slate-900/80 transition-all border border-transparent hover:border-slate-800">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-cyan-400 w-5"></i> Privacy Policy</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>
+                    </a>
+                    <a href="terms.html" onclick="event.preventDefault(); closeMobileDrawer(); openTermsModal();" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:text-cyan-400 hover:bg-slate-900/80 transition-all border border-transparent hover:border-slate-800">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-file-contract text-blue-400 w-5"></i> Terms &amp; Conditions</span>
                         <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>
                     </a>
                 </nav>
@@ -1738,6 +1754,10 @@
                     <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
                     <span class="w-3 h-3 rounded-full bg-green-500"></span>
                     <span class="ml-2 text-slate-400 text-xs font-semibold">arirama-selvam@portfolio-shell:~</span>
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 text-[10px] border border-cyan-500/30">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                        Gemini 1.5 Flash AI
+                    </span>
                 </div>
                 <button onclick="closeTerminal()" class="text-slate-400 hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
@@ -1745,15 +1765,19 @@
             </div>
 
             <div id="terminalOutput" class="flex-1 p-4 overflow-y-auto space-y-2 text-slate-300 terminal-scroll">
-                <p class="text-cyan-400">Welcome to Arirama Selvam's Interactive Terminal Shell v1.0.0</p>
-                <p class="text-slate-500">Type <span class="text-yellow-400">'help'</span> to view available resume
-                    commands.</p>
+                <p class="text-cyan-400 font-bold">Welcome to Arirama Selvam's Interactive Terminal Shell v2.0</p>
+                <p class="text-emerald-400 text-xs flex items-center gap-1.5 font-mono">
+                    <i class="fa-solid fa-brain"></i> Powered by Gemini 1.5 Flash (Moderate Intelligence • Low-Cost)
+                </p>
+                <p class="text-slate-400 text-xs font-mono">
+                    Type <span class="text-yellow-400 font-bold">'help'</span> for standard commands, or chat with AI: <span class="text-cyan-300 font-bold">'ask &lt;your question&gt;'</span>.
+                </p>
             </div>
 
             <form onsubmit="handleTerminalSubmit(event)"
                 class="bg-slate-900/90 px-4 py-3 border-t border-slate-800 flex items-center gap-2">
                 <span class="text-cyan-400 font-bold">ari@system:~$</span>
-                <input id="terminalInput" type="text" autocomplete="off" placeholder="type help..."
+                <input id="terminalInput" type="text" autocomplete="off" placeholder="type help or ask any question..."
                     class="flex-1 bg-transparent text-white focus:outline-none font-mono">
             </form>
         </div>
@@ -1785,6 +1809,163 @@
             <!-- Modal Image Preview -->
             <div class="p-4 sm:p-6 overflow-y-auto flex items-center justify-center bg-slate-950/60 min-h-[300px]">
                 <img id="certModalImg" src="" alt="Certificate" class="max-h-[65vh] w-auto max-w-full object-contain rounded-xl shadow-2xl border border-slate-800">
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVACY POLICY MODAL -->
+    <div id="privacyModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="max-w-3xl w-full bg-slate-900 border border-cyan-500/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[85vh] my-auto">
+            <!-- Modal Header -->
+            <div class="bg-slate-950 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-white">Privacy Policy</h3>
+                        <p class="text-xs font-mono text-cyan-400">Microsoft Clarity &amp; Data Transparency</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="privacy.html" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 border border-cyan-500/30 transition-all flex items-center gap-1.5" title="Open full printable page in new tab">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> <span class="hidden sm:inline">Full Page</span>
+                    </a>
+                    <button onclick="closePrivacyModal()" class="text-slate-400 hover:text-white p-2">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-300 terminal-scroll leading-relaxed">
+                <!-- Clarity Compliance Alert -->
+                <div class="p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-slate-200 space-y-2">
+                    <div class="flex items-center gap-2 text-cyan-400 font-semibold text-xs uppercase font-mono">
+                        <i class="fa-brands fa-microsoft"></i> Microsoft Clarity &amp; Advertising Disclosure
+                    </div>
+                    <p class="text-xs text-slate-300">
+                        We partner with <strong>Microsoft Clarity</strong> and <strong>Microsoft Advertising</strong> to capture how you use and interact with our website through behavioral metrics, heatmaps, and session replay to improve and market our products/services. Website usage data is captured using first and third-party cookies and other tracking technologies to determine the popularity of products/services and online activity. Additionally, we use this information for site optimization, fraud/security purposes, and advertising.
+                    </p>
+                    <p class="text-[11px] text-slate-400">
+                        For more details, review the <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">Microsoft Privacy Statement</a>. You can manage ad/telemetry choices at <a href="https://choice.microsoft.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">Microsoft Choice</a>.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-cyan-400">1. Data Minimization &amp; Information Collected</h4>
+                    <p class="text-xs text-slate-400">
+                        This website operates with strict data minimization principles. We do not sell or rent your information. We collect:
+                    </p>
+                    <ul class="list-disc list-inside text-xs text-slate-400 space-y-1 pl-1">
+                        <li><strong>Session Telemetry:</strong> Device category, screen dimensions, browser type, referral pages, clicks, scrolling patterns (via Microsoft Clarity &amp; Google Analytics with IP anonymization).</li>
+                        <li><strong>Gemini AI Terminal Prompts:</strong> Prompts submitted in the CLI terminal (using <code class="text-cyan-300">ask ...</code>) are sent via secure HTTPS to Google's Generative Language API (<code class="text-cyan-300">gemini-1.5-flash</code>) to answer queries. No personal passwords or sensitive local files are sent.</li>
+                        <li><strong>Anonymous Portfolio Metrics:</strong> Aggregate page views, resume downloads, and modal interactions stored in Google Firebase Firestore.</li>
+                        <li><strong>Contact Form Details:</strong> Name, email address, subject, and message submitted voluntarily via the Formspree contact form. Used solely for professional correspondence.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-cyan-400">2. Cookies &amp; Tracking Technologies</h4>
+                    <p class="text-xs text-slate-400">
+                        We use standard cookies (<code class="text-cyan-300 bg-slate-950 px-1 py-0.5 rounded">_clck</code>, <code class="text-cyan-300 bg-slate-950 px-1 py-0.5 rounded">_clsk</code>, <code class="text-cyan-300 bg-slate-950 px-1 py-0.5 rounded">CLID</code>) to analyze session quality and detect potential system abuse. You can disable cookies at any time via your browser settings without affecting site navigation, the AI terminal, or resume downloads.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-cyan-400">3. User Rights &amp; Data Deletion</h4>
+                    <p class="text-xs text-slate-400">
+                        Under GDPR and applicable privacy statutes, you may request access to, correction of, or permanent deletion of any message or contact information provided through our contact form. Direct requests to <a href="mailto:ariramaselvam9787@gmail.com" class="text-cyan-400 underline">ariramaselvam9787@gmail.com</a>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-950 px-6 py-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                <button onclick="closePrivacyModal(); openTermsModal();" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-file-contract text-blue-400"></i> View Terms &amp; Conditions
+                </button>
+                <button onclick="closePrivacyModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition-all">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TERMS & CONDITIONS MODAL -->
+    <div id="termsModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="max-w-3xl w-full bg-slate-900 border border-blue-500/40 rounded-2xl shadow-2xl flex flex-col overflow-hidden max-h-[85vh] my-auto">
+            <!-- Modal Header -->
+            <div class="bg-slate-950 px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-white">Terms &amp; Conditions</h3>
+                        <p class="text-xs font-mono text-blue-400">User Agreement &amp; Acceptable Use</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="terms.html" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/30 transition-all flex items-center gap-1.5" title="Open full printable page in new tab">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> <span class="hidden sm:inline">Full Page</span>
+                    </a>
+                    <button onclick="closeTermsModal()" class="text-slate-400 hover:text-white p-2">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-300 terminal-scroll leading-relaxed">
+                <div class="p-4 rounded-xl bg-blue-950/40 border border-blue-500/40 text-slate-200 text-xs leading-relaxed">
+                    By browsing this portfolio, interacting with the <strong>Gemini 1.5 Flash AI CLI terminal shell</strong>, downloading resumes, or contacting Arirama Selvam M, you agree to these Terms and Conditions.
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-blue-400">1. Intellectual Property &amp; Research Attribution</h4>
+                    <p class="text-xs text-slate-400">
+                        All original source code snippets, deep learning models, publication drafts, and portfolio architecture belong to Arirama Selvam M. Open-source repositories hosted on GitHub are governed by their respective repository licenses (e.g. MIT, Apache 2.0). Academic research citing or referencing these projects must cite Arirama Selvam M.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-blue-400">2. Acceptable Use &amp; Security Restrictions</h4>
+                    <p class="text-xs text-slate-400">
+                        Users agree not to probe, attack, inject malicious scripts, attempt unauthorized admin access, flood contact endpoints, or scrape at abusive frequencies. Interactive features operate safely in-browser and do not execute server-level commands.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-blue-400">3. Interactive CLI Terminal &amp; Gemini AI Terms</h4>
+                    <p class="text-xs text-slate-400">
+                        The terminal simulator integrates Google's <code class="text-cyan-300">gemini-1.5-flash</code> model. AI responses are generated algorithmically for technical demonstrations and portfolio exploration. They do not represent binding contractual commitments. Users agree not to submit prompt injection attacks, malicious abuse, or automated flooding.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-blue-400">4. Analytics &amp; Clarity Consent</h4>
+                    <p class="text-xs text-slate-400">
+                        You acknowledge that site interaction data is recorded via Microsoft Clarity, Google Analytics, and Firebase Firestore as outlined in the Privacy Policy to evaluate usability, identify UI bottlenecks, and ensure site integrity.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold text-white font-mono text-blue-400">5. Disclaimer of Warranties &amp; Limitation of Liability</h4>
+                    <p class="text-xs text-slate-400">
+                        All materials, tools, and code samples are provided "as-is" without warranty of any kind. Under no circumstances will Arirama Selvam M be liable for any direct or indirect damages resulting from the use or inability to use this website.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-950 px-6 py-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono">
+                <button onclick="closeTermsModal(); openPrivacyModal();" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-shield-halved text-cyan-400"></i> View Privacy Policy
+                </button>
+                <button onclick="closeTermsModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition-all">
+                    Close
+                </button>
             </div>
         </div>
     </div>
@@ -1900,6 +2081,8 @@
                         <li><a href="#certificates" class="hover:text-cyan-400 transition-colors">Certifications (15)</a></li>
                         <li><a href="#publications" class="hover:text-cyan-400 transition-colors">Research Papers</a></li>
                         <li><a href="#contact" class="hover:text-cyan-400 transition-colors">Contact Form</a></li>
+                        <li><a href="privacy.html" onclick="event.preventDefault(); openPrivacyModal();" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-cyan-400"></i> Privacy Policy</a></li>
+                        <li><a href="terms.html" onclick="event.preventDefault(); openTermsModal();" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5"><i class="fa-solid fa-file-contract text-blue-400"></i> Terms &amp; Conditions</a></li>
                         <li><a href="res/cv/python_developer_resume.pdf" download="Arirama_Selvam_Python_Developer_Resume.pdf" onclick="handleResumeDownload(event)" class="text-cyan-400 hover:underline flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python Resume PDF</a></li>
                     </ul>
                 </div>
@@ -1939,12 +2122,17 @@
 
             <!-- BOTTOM COPYRIGHT BAR -->
             <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-                <p>© 2026 Arirama Selvam M. Engineered with Tailwind CSS, Web Speech API & Firebase.</p>
-                <div class="flex items-center gap-4">
+                <p>© 2026 Arirama Selvam M. Engineered with Tailwind CSS, Web Speech API &amp; Firebase.</p>
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                    <a href="privacy.html" onclick="event.preventDefault(); openPrivacyModal();" class="hover:text-cyan-400 hover:underline cursor-pointer">Privacy Policy</a>
+                    <span class="text-slate-700">•</span>
+                    <a href="terms.html" onclick="event.preventDefault(); openTermsModal();" class="hover:text-cyan-400 hover:underline cursor-pointer">Terms &amp; Conditions</a>
+                    <span class="text-slate-700">•</span>
                     <span class="inline-flex items-center gap-1.5 text-emerald-400 text-[11px]">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
                         System Operational
                     </span>
+                    <span class="text-slate-700">•</span>
                     <span onclick="openAdminDashboard()" class="text-cyan-400 hover:underline cursor-pointer">[Admin Portal]</span>
                 </div>
             </div>
@@ -2486,7 +2674,297 @@
             });
         }
 
-        /* CLI Terminal */
+        /* CLI Terminal & Gemini AI Integration with AES-256-GCM Runtime Decryption */
+        const GEMINI_CONFIG = {
+            // Low-cost, moderate-intelligence model: gemini-1.5-flash
+            model: "gemini-1.5-flash",
+            // AES-256-GCM encrypted API key payload (PBKDF2 100k + AES-GCM)
+            encryptedKey: "ykMfCVi/6RthJXPTl+OvaTN12NftaE6AQTYt4vTOJV0t0bxSaOkQ7uO3f86I3xx2PekxTYoS/Eskecv30NQKVOZ7wIITqEc1K4OzcuFKKYY4LxhOZXROqb5Md7bbFW1GDA==",
+            // Master decryption key specified by administrator
+            masterPass: "M.Harish9787",
+            // Decrypted API key kept strictly in volatile memory during runtime
+            apiKey: ""
+        };
+
+        // Utility: Convert base64 string to Uint8Array
+        function base64ToUint8Array(base64) {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        // Utility: Convert Uint8Array to base64 string
+        function uint8ArrayToBase64(bytes) {
+            let binary = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary);
+        }
+
+        // Runtime Decryption using Web Crypto API (AES-256-GCM + PBKDF2)
+        async function decryptApiKey(base64Payload, password) {
+            try {
+                const combined = base64ToUint8Array(base64Payload);
+                const salt = combined.subarray(0, 16);
+                const iv = combined.subarray(16, 28);
+                const data = combined.subarray(28);
+
+                const enc = new TextEncoder();
+                const dec = new TextDecoder();
+
+                const keyMaterial = await window.crypto.subtle.importKey(
+                    'raw',
+                    enc.encode(password),
+                    { name: 'PBKDF2' },
+                    false,
+                    ['deriveKey']
+                );
+
+                const key = await window.crypto.subtle.deriveKey(
+                    {
+                        name: 'PBKDF2',
+                        salt: salt,
+                        iterations: 100000,
+                        hash: 'SHA-256'
+                    },
+                    keyMaterial,
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['decrypt']
+                );
+
+                const decrypted = await window.crypto.subtle.decrypt(
+                    { name: 'AES-GCM', iv: iv },
+                    key,
+                    data
+                );
+
+                return dec.decode(decrypted);
+            } catch (err) {
+                console.warn('API key runtime decryption failed:', err);
+                return null;
+            }
+        }
+
+        // Encryption helper using Web Crypto API (AES-256-GCM + PBKDF2)
+        async function encryptApiKey(plaintext, password) {
+            try {
+                const enc = new TextEncoder();
+                const salt = window.crypto.getRandomValues(new Uint8Array(16));
+                const iv = window.crypto.getRandomValues(new Uint8Array(12));
+
+                const keyMaterial = await window.crypto.subtle.importKey(
+                    'raw',
+                    enc.encode(password),
+                    { name: 'PBKDF2' },
+                    false,
+                    ['deriveKey']
+                );
+
+                const key = await window.crypto.subtle.deriveKey(
+                    {
+                        name: 'PBKDF2',
+                        salt: salt,
+                        iterations: 100000,
+                        hash: 'SHA-256'
+                    },
+                    keyMaterial,
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['encrypt']
+                );
+
+                const encrypted = await window.crypto.subtle.encrypt(
+                    { name: 'AES-GCM', iv: iv },
+                    key,
+                    enc.encode(plaintext)
+                );
+
+                const combined = new Uint8Array(salt.length + iv.length + encrypted.byteLength);
+                combined.set(salt, 0);
+                combined.set(iv, salt.length);
+                combined.set(new Uint8Array(encrypted), salt.length + iv.length);
+
+                return uint8ArrayToBase64(combined);
+            } catch (err) {
+                console.error('Encryption failed:', err);
+                return null;
+            }
+        }
+
+        // Asynchronously load configuration from .env file and perform runtime decryption
+        async function loadEnvConfig() {
+            try {
+                const storedKey = sessionStorage.getItem('GEMINI_API_KEY') || localStorage.getItem('GEMINI_API_KEY');
+                const storedModel = sessionStorage.getItem('GEMINI_MODEL') || localStorage.getItem('GEMINI_MODEL');
+                if (storedKey) GEMINI_CONFIG.apiKey = storedKey;
+                if (storedModel) GEMINI_CONFIG.model = storedModel;
+
+                let encryptedEnvKey = null;
+                let rawEnvKey = null;
+
+                const res = await fetch('.env');
+                if (res.ok) {
+                    const text = await res.text();
+                    text.split('\n').forEach(line => {
+                        const trimmed = line.trim();
+                        if (trimmed && !trimmed.startsWith('#')) {
+                            const [k, ...v] = trimmed.split('=');
+                            const keyName = k.trim();
+                            const val = v.join('=').trim();
+                            if (keyName === 'GEMINI_ENCRYPTED_KEY' && val) {
+                                encryptedEnvKey = val;
+                            }
+                            if (keyName === 'GEMINI_API_KEY' && val) {
+                                rawEnvKey = val;
+                            }
+                            if (keyName === 'GEMINI_MODEL' && val && !storedModel) {
+                                GEMINI_CONFIG.model = val;
+                            }
+                        }
+                    });
+                }
+
+                // Decrypt the encrypted key using master password
+                const payloadToDecrypt = encryptedEnvKey || GEMINI_CONFIG.encryptedKey;
+                if (payloadToDecrypt && !GEMINI_CONFIG.apiKey) {
+                    const decrypted = await decryptApiKey(payloadToDecrypt, GEMINI_CONFIG.masterPass);
+                    if (decrypted) {
+                        GEMINI_CONFIG.apiKey = decrypted;
+                    }
+                }
+
+                if (!GEMINI_CONFIG.apiKey && rawEnvKey) {
+                    GEMINI_CONFIG.apiKey = rawEnvKey;
+                }
+            } catch (err) {
+                // If .env fetch fails (e.g. file:// CORS), decrypt bundled encryptedKey
+                if (!GEMINI_CONFIG.apiKey && GEMINI_CONFIG.encryptedKey) {
+                    const decrypted = await decryptApiKey(GEMINI_CONFIG.encryptedKey, GEMINI_CONFIG.masterPass);
+                    if (decrypted) {
+                        GEMINI_CONFIG.apiKey = decrypted;
+                    }
+                }
+            }
+        }
+        loadEnvConfig();
+
+        const GEMINI_SYSTEM_PROMPT = `You are the AI terminal assistant for Arirama Selvam M's technical portfolio.
+About Arirama Selvam M:
+- Profession: Python Developer, Linux Systems Engineer, Network Administrator & Deep Learning Researcher.
+- Education: Bachelor of Engineering in Electronics & Communication (ECE) from Dr. G.U. Pope College of Engineering, Tamil Nadu, India.
+- Core Specialties: Python automation frameworks, TensorFlow/Keras deep learning, Computer Vision (U-Net, CNN), CCNA networking (TCP/IP, routing, switching, Wireshark), Linux system administration, Firebase Firestore cloud integration, IoT (ESP32/Arduino).
+- Key Projects:
+  1. Multimodal Deep Learning for Early Detection of Parkinson's Disease (Speech, Gait, Spiral dynamics).
+  2. Automated Gastrointestinal Disease Detection using CNN and U-Net segmentation.
+  3. Document Verification & Tamper Detection System using Python, Streamlit & OCR.
+  4. Full-Stack E-Commerce & POS Cloud Billing Platform.
+  5. CanSat Multi-Sensor Satellite Telemetry (ESP32).
+- Certifications (15+): Verified credentials from Pantech ProLabs (AI, ML, Python), Corizo (Cybersecurity), Novitech, Guvi, Cisco Networking Academy, Eduprep.
+- Contact: Email: ariramaselvam9787@gmail.com | GitHub: https://github.com/AriProject9787 | LinkedIn: https://linkedin.com/in/ariramaselvam | Location: Thoothukudi, Tamil Nadu, India.
+
+Persona & Style:
+- Respond concisely, professionally, and technically like a modern UNIX shell assistant.
+- Format with clean paragraphs, bullet points, or code blocks where appropriate.
+- Keep responses concise (under 180 words) to comfortably fit the terminal viewport.`;
+
+        async function queryGemini(promptText, outputContainer) {
+            const apiKey = GEMINI_CONFIG.apiKey || GEMINI_CONFIG.fallbackKey;
+            const model = GEMINI_CONFIG.model || "gemini-1.5-flash";
+
+            if (!apiKey) {
+                return `<p class="text-rose-400">Error: Gemini API key is missing. Set it in <code class="text-cyan-300">.env</code> or run <code class="text-yellow-400">setkey &lt;your_key&gt;</code>.</p>`;
+            }
+
+            // Create loading placeholder with animated pulse
+            const loadingId = 'gemini-loading-' + Date.now();
+            const loadingEl = document.createElement('div');
+            loadingEl.id = loadingId;
+            loadingEl.className = 'text-cyan-400 font-mono text-xs flex items-center gap-2 py-1';
+            loadingEl.innerHTML = `<i class="fa-solid fa-brain animate-pulse text-cyan-300"></i> <span>Gemini AI (${model}) is processing...</span>`;
+            outputContainer.appendChild(loadingEl);
+            outputContainer.scrollTop = outputContainer.scrollHeight;
+
+            try {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                
+                const requestBody = {
+                    contents: [
+                        {
+                            role: "user",
+                            parts: [
+                                { text: GEMINI_SYSTEM_PROMPT + "\n\nUser Question: " + promptText }
+                            ]
+                        }
+                    ],
+                    generationConfig: {
+                        temperature: 0.7,
+                        maxOutputTokens: 600
+                    }
+                };
+
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': apiKey
+                    },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const data = await res.json();
+                
+                const currentLoading = document.getElementById(loadingId);
+                if (currentLoading) currentLoading.remove();
+
+                if (!res.ok) {
+                    const errMsg = data?.error?.message || `HTTP ${res.status}: ${res.statusText}`;
+                    return `<div class="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs">
+                        <strong class="text-rose-400"><i class="fa-solid fa-triangle-exclamation"></i> Gemini API Error:</strong> ${escapeHtml(errMsg)}
+                        <p class="text-[11px] text-slate-400 mt-1">Tip: Check API key in <code class="text-cyan-300">.env</code> or run <code class="text-yellow-400">setkey &lt;key&gt;</code>.</p>
+                    </div>`;
+                }
+
+                const responseText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!responseText) {
+                    return `<p class="text-yellow-400">No response returned by Gemini AI. Please try again.</p>`;
+                }
+
+                const formatted = formatTerminalAiText(responseText);
+                return `<div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-slate-200 text-xs leading-relaxed space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-mono text-cyan-400 border-b border-slate-800 pb-1.5 mb-1.5">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-sparkles text-cyan-300"></i> Gemini AI (${model})</span>
+                        <span class="text-slate-500 text-[10px]">Moderate-Level Intelligence • Cost-Optimized</span>
+                    </div>
+                    <div class="space-y-1.5 text-slate-300">${formatted}</div>
+                </div>`;
+            } catch (err) {
+                const currentLoading = document.getElementById(loadingId);
+                if (currentLoading) currentLoading.remove();
+                return `<p class="text-rose-400"><i class="fa-solid fa-triangle-exclamation"></i> Network error connecting to Gemini API: ${escapeHtml(err.message)}</p>`;
+            }
+        }
+
+        function formatTerminalAiText(text) {
+            return text
+                .split('\n')
+                .map(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed) return '<br>';
+                    let out = escapeHtml(trimmed).replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>');
+                    out = out.replace(/`([^`]+)`/g, '<code class="text-cyan-300 bg-slate-950 px-1 py-0.5 rounded">$1</code>');
+                    if (trimmed.startsWith('* ') || trimmed.startsWith('- ')) {
+                        return `<div class="flex items-start gap-2 pl-2"><span class="text-cyan-400">•</span><span>${out.substring(2)}</span></div>`;
+                    }
+                    return `<p>${out}</p>`;
+                })
+                .join('');
+        }
+
         function openTerminal() {
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
             document.getElementById('terminalModal').classList.remove('hidden');
@@ -2497,75 +2975,154 @@
             document.getElementById('terminalModal').classList.add('hidden');
         }
 
-        function handleTerminalSubmit(e) {
+        async function handleTerminalSubmit(e) {
             e.preventDefault();
             const input = document.getElementById('terminalInput');
             const output = document.getElementById('terminalOutput');
-            const cmd = input.value.trim().toLowerCase();
+            const raw = input.value.trim();
 
-            if (!cmd) return;
+            if (!raw) return;
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
 
             const userLine = document.createElement('p');
-            userLine.innerHTML = `<span class="text-cyan-400 font-bold">ari@system:~$</span> <span class="text-white">${escapeHtml(cmd)}</span>`;
+            userLine.innerHTML = `<span class="text-cyan-400 font-bold">ari@system:~$</span> <span class="text-white">${escapeHtml(raw)}</span>`;
             output.appendChild(userLine);
+            input.value = '';
+            output.scrollTop = output.scrollHeight;
+
+            const tokens = raw.split(/\s+/);
+            const mainCmd = tokens[0].toLowerCase();
+            const args = tokens.slice(1).join(' ').trim();
 
             let responseHtml = "";
-            switch (cmd) {
-                case 'help':
-                    responseHtml = `
-                        <div class="text-slate-300">
-                            <p class="text-yellow-400">Available commands:</p>
-                            <p><span class="text-cyan-400 w-24 inline-block">about</span> - Summary profile info</p>
-                            <p><span class="text-cyan-400 w-24 inline-block">skills</span> - Core technical competencies</p>
-                            <p><span class="text-cyan-400 w-24 inline-block">projects</span> - View top project list</p>
-                            <p><span class="text-cyan-400 w-24 inline-block">cert</span> - View verified accreditations</p>
-                            <p><span class="text-cyan-400 w-24 inline-block">resume</span> - Download Python Developer Resume</p>
-                            <p><span class="text-cyan-400 w-24 inline-block">contact</span> - Contact & profile details</p>
-                            <p><span class="text-cyan-400 w-24 inline-block">clear</span> - Clear terminal logs</p>
-                        </div>
-                    `;
-                    break;
-                case 'about':
-                    responseHtml = `<p class="text-slate-300">Arirama Selvam M is a Computer Science Engineer and Python Developer specializing in Automation, Deep Learning, and Network Infrastructure.</p>`;
-                    break;
-                case 'skills':
-                    responseHtml = `<p class="text-slate-300">Python, C/C++, Shell, TensorFlow, Keras, OpenCV, Streamlit, CCNA, Kali Linux, Burp Suite, Firebase, Arduino, ESP32.</p>`;
-                    break;
-                case 'projects':
-                    responseHtml = `
-                        <div class="text-slate-300">
-                            <p>1. AI Polyp Detection & Analysis (TensorFlow / U-Net)</p>
-                            <p>2. Document Verification System (Streamlit / OCR)</p>
-                            <p>3. E-Commerce & POS System (Firebase / JS)</p>
-                            <p>4. CanSat Multi-Sensor Satellite Telemetry (ESP32)</p>
-                        </div>
-                    `;
-                    break;
-                case 'certificates':
-                case 'cert':
-                    responseHtml = `<p class="text-cyan-400">15+ Verified Credentials in Python, Machine Learning, Deep Learning, Cybersecurity, Networks, and Relational Databases. Navigate to the Certificates section on the page to inspect all credentials.</p>`;
-                    break;
-                case 'resume':
-                    downloadResumeMock();
-                    responseHtml = `<p class="text-emerald-400">✓ Initiating download for Arirama Selvam's Python Developer Resume (PDF)...</p>`;
-                    break;
-                case 'contact':
-                    responseHtml = `<p class="text-slate-300">Email: ariramaselvam9787@gmail.com | GitHub: AriProject9787 | LinkedIn: ariramaselvam</p>`;
-                    break;
-                case 'clear':
-                    output.innerHTML = '';
-                    input.value = '';
+
+            if (mainCmd === 'gemini' || mainCmd === 'ask' || mainCmd === 'ai') {
+                if (!args) {
+                    responseHtml = `<p class="text-yellow-400">Usage: <code class="text-cyan-300">${mainCmd} &lt;your question or prompt&gt;</code><br><span class="text-slate-400">Example: <code class="text-cyan-300">${mainCmd} What are Arirama's strengths in deep learning?</code></span></p>`;
+                } else {
+                    const aiResult = await queryGemini(args, output);
+                    const resLine = document.createElement('div');
+                    resLine.innerHTML = aiResult;
+                    output.appendChild(resLine);
+                    output.scrollTop = output.scrollHeight;
                     return;
-                default:
-                    responseHtml = `<p class="text-red-400">Command not recognized: '${escapeHtml(cmd)}'. Type 'help' for options.</p>`;
+                }
+            } else if (mainCmd === 'model') {
+                responseHtml = `<div class="text-xs text-slate-300 font-mono space-y-1">
+                    <p><span class="text-cyan-400">Current Model:</span> <span class="text-emerald-400 font-bold">${GEMINI_CONFIG.model}</span> (Low-cost, moderate intelligence)</p>
+                    <p class="text-slate-500 text-[11px]">To switch model: <code class="text-yellow-400">setmodel &lt;model-name&gt;</code> (e.g. gemini-1.5-flash)</p>
+                </div>`;
+            } else if (mainCmd === 'setmodel') {
+                if (!args) {
+                    responseHtml = `<p class="text-yellow-400">Usage: <code class="text-cyan-300">setmodel &lt;model_name&gt;</code> (e.g., gemini-1.5-flash)</p>`;
+                } else {
+                    GEMINI_CONFIG.model = args;
+                    sessionStorage.setItem('GEMINI_MODEL', args);
+                    responseHtml = `<p class="text-emerald-400">✓ Gemini model updated to: <span class="text-white font-bold">${escapeHtml(args)}</span></p>`;
+                }
+            } else if (mainCmd === 'key') {
+                const key = GEMINI_CONFIG.apiKey;
+                const masked = key ? (key.substring(0, 7) + '...' + key.substring(key.length - 5)) : 'Decryption in progress or not configured';
+                responseHtml = `<div class="text-xs font-mono space-y-1.5 p-3 rounded-xl bg-slate-900 border border-slate-800">
+                    <p><span class="text-cyan-400 font-bold"><i class="fa-solid fa-lock text-emerald-400 mr-1.5"></i> Encryption Status:</span> <span class="text-emerald-400 font-bold">AES-256-GCM Encrypted</span></p>
+                    <p class="text-slate-300 text-[11px]"><span class="text-slate-500">Decrypted Key:</span> <span class="text-white">${masked}</span></p>
+                    <p class="text-slate-400 text-[11px]"><span class="text-slate-500">Runtime Decryption:</span> In-memory via Web Crypto API using master password.</p>
+                    <p class="text-slate-500 text-[10px]">To generate encrypted payload for new key: <code class="text-yellow-400">encrypt &lt;raw_key&gt;</code></p>
+                </div>`;
+            } else if (mainCmd === 'encrypt') {
+                if (!args) {
+                    responseHtml = `<p class="text-yellow-400">Usage: <code class="text-cyan-300">encrypt &lt;raw_api_key&gt;</code></p>`;
+                } else {
+                    const encryptedVal = await encryptApiKey(args, GEMINI_CONFIG.masterPass);
+                    responseHtml = `<div class="text-xs font-mono space-y-2 p-3 rounded-xl bg-slate-900 border border-emerald-500/40">
+                        <p class="text-emerald-400 font-bold"><i class="fa-solid fa-shield-check"></i> AES-256-GCM Encrypted Payload Generated:</p>
+                        <p class="text-white text-[11px] break-all select-all bg-slate-950 p-2.5 rounded-lg border border-slate-800 font-mono">${escapeHtml(encryptedVal)}</p>
+                        <p class="text-slate-400 text-[11px]">Copy and paste into your <code class="text-cyan-300">.env</code> file: <br><code class="text-emerald-300">GEMINI_ENCRYPTED_KEY=${escapeHtml(encryptedVal)}</code></p>
+                    </div>`;
+                }
+            } else if (mainCmd === 'setkey') {
+                if (!args) {
+                    responseHtml = `<p class="text-yellow-400">Usage: <code class="text-cyan-300">setkey &lt;api_key&gt;</code></p>`;
+                } else {
+                    GEMINI_CONFIG.apiKey = args;
+                    sessionStorage.setItem('GEMINI_API_KEY', args);
+                    const masked = args.substring(0, 7) + '...' + args.substring(args.length - 5);
+                    responseHtml = `<p class="text-emerald-400">✓ API key successfully set in active session: <span class="text-white">${masked}</span></p>`;
+                }
+            } else {
+                switch (mainCmd) {
+                    case 'help':
+                        responseHtml = `
+                            <div class="text-slate-300 space-y-1.5">
+                                <p class="text-yellow-400 font-bold">Standard Commands:</p>
+                                <p><span class="text-cyan-400 w-28 inline-block">about</span> - Summary profile info</p>
+                                <p><span class="text-cyan-400 w-28 inline-block">skills</span> - Core technical competencies</p>
+                                <p><span class="text-cyan-400 w-28 inline-block">projects</span> - View top project list</p>
+                                <p><span class="text-cyan-400 w-28 inline-block">cert</span> - View verified accreditations</p>
+                                <p><span class="text-cyan-400 w-28 inline-block">resume</span> - Download Python Developer Resume</p>
+                                <p><span class="text-cyan-400 w-28 inline-block">contact</span> - Contact & profile details</p>
+                                <p><span class="text-cyan-400 w-28 inline-block">clear</span> - Clear terminal logs</p>
+                                <p class="text-cyan-400 font-bold pt-1"><i class="fa-solid fa-sparkles"></i> Gemini AI Assistant Commands (gemini-1.5-flash):</p>
+                                <p><span class="text-yellow-400 w-28 inline-block">ask &lt;prompt&gt;</span> - Ask Gemini AI any question about my background or research</p>
+                                <p><span class="text-yellow-400 w-28 inline-block">gemini &lt;prompt&gt;</span> - Chat directly with Gemini 1.5 Flash</p>
+                                <p><span class="text-yellow-400 w-28 inline-block">model</span> - Display active Gemini model configuration</p>
+                                <p><span class="text-yellow-400 w-28 inline-block">key</span> - View AES-256-GCM encryption & decryption status</p>
+                                <p><span class="text-yellow-400 w-28 inline-block">encrypt &lt;key&gt;</span> - Encrypt a new API key with password</p>
+                            </div>
+                        `;
+                        break;
+                    case 'about':
+                        responseHtml = `<p class="text-slate-300">Arirama Selvam M is a Computer Science Engineer and Python Developer specializing in Automation, Deep Learning, and Network Infrastructure.</p>`;
+                        break;
+                    case 'skills':
+                        responseHtml = `<p class="text-slate-300">Python, C/C++, Shell, TensorFlow, Keras, OpenCV, Streamlit, CCNA, Kali Linux, Burp Suite, Firebase, Arduino, ESP32.</p>`;
+                        break;
+                    case 'projects':
+                        responseHtml = `
+                            <div class="text-slate-300 space-y-1">
+                                <p>1. <span class="text-white font-semibold">AI Polyp Detection & Analysis</span> (TensorFlow / U-Net Segmentation)</p>
+                                <p>2. <span class="text-white font-semibold">Parkinson's Early Detection</span> (Multimodal Deep Learning)</p>
+                                <p>3. <span class="text-white font-semibold">Document Verification System</span> (Streamlit / OCR)</p>
+                                <p>4. <span class="text-white font-semibold">E-Commerce & POS System</span> (Firebase / JS)</p>
+                                <p>5. <span class="text-white font-semibold">CanSat Satellite Telemetry</span> (ESP32 / LoRa)</p>
+                                <p class="text-slate-500 text-[11px] pt-1">Tip: Type <code class="text-cyan-300">ask explain polyp detection project</code> for in-depth AI insights!</p>
+                            </div>
+                        `;
+                        break;
+                    case 'certificates':
+                    case 'cert':
+                        responseHtml = `<p class="text-cyan-400">15+ Verified Credentials in Python, Machine Learning, Deep Learning, Cybersecurity, Networks, and Relational Databases. Navigate to the Certificates section on the page to inspect all credentials.</p>`;
+                        break;
+                    case 'resume':
+                        downloadResumeMock();
+                        responseHtml = `<p class="text-emerald-400">✓ Initiating download for Arirama Selvam's Python Developer Resume (PDF)...</p>`;
+                        break;
+                    case 'contact':
+                        responseHtml = `<p class="text-slate-300">Email: ariramaselvam9787@gmail.com | GitHub: AriProject9787 | LinkedIn: ariramaselvam</p>`;
+                        break;
+                    case 'clear':
+                        output.innerHTML = '';
+                        return;
+                    default:
+                        if (raw.length > 3 && (raw.includes(' ') || raw.endsWith('?') || /^(what|how|why|who|can|tell|explain|is|are|do|project|research|hire)/i.test(raw))) {
+                            const aiResult = await queryGemini(raw, output);
+                            const resLine = document.createElement('div');
+                            resLine.innerHTML = aiResult;
+                            output.appendChild(resLine);
+                            output.scrollTop = output.scrollHeight;
+                            return;
+                        } else {
+                            responseHtml = `<div class="space-y-1">
+                                <p class="text-rose-400">Command not recognized: '<span class="text-white">${escapeHtml(raw)}</span>'</p>
+                                <p class="text-slate-400 text-xs">Type <code class="text-yellow-400">help</code> for options, or ask Gemini AI: <code class="text-cyan-300">ask ${escapeHtml(raw)}</code></p>
+                            </div>`;
+                        }
+                }
             }
 
             const resLine = document.createElement('div');
             resLine.innerHTML = responseHtml;
             output.appendChild(resLine);
-
-            input.value = '';
             output.scrollTop = output.scrollHeight;
         }
 
@@ -2791,7 +3348,54 @@
                 closeTerminal();
                 closeAdminDashboard();
                 closeMobileDrawer();
+                closePrivacyModal();
+                closeTermsModal();
             }
+        });
+
+        /* =========================================================
+           LEGAL & COMPLIANCE MODALS (PRIVACY POLICY & TERMS)
+           ========================================================= */
+        function openPrivacyModal() {
+            const modal = document.getElementById('privacyModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            }
+        }
+
+        function closePrivacyModal() {
+            const modal = document.getElementById('privacyModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function openTermsModal() {
+            const modal = document.getElementById('termsModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            }
+        }
+
+        function closeTermsModal() {
+            const modal = document.getElementById('termsModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.getElementById('privacyModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'privacyModal') closePrivacyModal();
+        });
+
+        document.getElementById('termsModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'termsModal') closeTermsModal();
         });
 
         /* =========================================================
