@@ -86,7 +86,7 @@ This repository hosts a high-performance, single-page application (SPA) featurin
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend Framework** | HTML5 (Semantic), Tailwind CSS (CDN), Custom CSS Glassmorphism |
-| **AI Terminal Assistant** | Google Gemini API (`gemini-1.5-flash`), Custom Prompt Engineering |
+| **AI Terminal Assistant** | Google Gemini API (`gemini-3.5-flash-lite`), Custom Prompt Engineering |
 | **Analytics & Telemetry** | Microsoft Clarity, Google Analytics (`gtag.js`), Firebase Firestore |
 | **Typography & Icons** | JetBrains Mono, Inter, Font Awesome 6.5 Pro/Free Icons |
 | **Audio & Graphics** | Web Speech API (`SpeechSynthesisUtterance`), HTML5 Canvas 2D |
@@ -221,7 +221,7 @@ To test and review the portfolio locally:
    Edit `.env`:
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
-   GEMINI_MODEL=gemini-1.5-flash
+   GEMINI_MODEL=gemini-3.5-flash-lite
    ```
 
 3. **Launch a local static server**:
