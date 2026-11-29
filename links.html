@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Curated Links - Dark Theme with Firebase</title>
+  <title>Arirama Selvam M Links</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" href="/res/arirama_selvam.jpeg" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -124,7 +126,7 @@
     /* Header */
     header {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1.25rem;
     }
 
     header h1 {
@@ -140,6 +142,76 @@
     header p {
       color: var(--text-muted);
       font-size: 1.05rem;
+    }
+
+    /* Header Social Links */
+    .header-social-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 0 auto 2.25rem auto;
+      max-width: 900px;
+    }
+
+    .social-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: var(--text-muted);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .social-link-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .social-link-btn:hover {
+      color: var(--text-main);
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .social-link-btn:hover svg {
+      transform: scale(1.15);
+    }
+
+    .social-link-btn.btn-github:hover {
+      border-color: #f0f6fc;
+      color: #f0f6fc;
+    }
+
+    .social-link-btn.btn-portfolio:hover {
+      border-color: #58a6ff;
+      color: #58a6ff;
+    }
+
+    .social-link-btn.btn-gmail:hover {
+      border-color: #ea4335;
+      color: #ff6b6b;
+    }
+
+    .social-link-btn.btn-linkedin:hover {
+      border-color: #0a66c2;
+      color: #58a6ff;
+    }
+
+    .social-link-btn.btn-instagram:hover {
+      border-color: #e1306c;
+      color: #f77737;
     }
 
     /* Search & Filter Toolbar */
@@ -158,7 +230,7 @@
 
     .search-input {
       width: 100%;
-      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      padding: 0.75rem 6.5rem 0.75rem 2.75rem;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 9999px;
@@ -184,8 +256,50 @@
       height: 16px;
     }
 
+    .search-filter-toggle-btn {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: #0d1117;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .search-filter-toggle-btn:hover,
+    .search-filter-toggle-btn.active {
+      color: var(--text-main);
+      border-color: var(--border-hover);
+      background: #1f242c;
+    }
+
+    .search-filter-toggle-btn.has-active-filters {
+      border-color: var(--border-hover);
+      color: var(--text-link);
+    }
+
+    .filter-badge {
+      background: var(--text-link);
+      color: #0d1117;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      padding: 0.1rem 0.45rem;
+      line-height: 1;
+    }
+
     .filter-options {
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -194,6 +308,22 @@
       border: 1px solid var(--border-color);
       padding: 0.75rem 1rem;
       border-radius: 10px;
+      animation: fadeInFilter 0.2s ease-out;
+    }
+
+    .filter-options.show {
+      display: flex;
+    }
+
+    @keyframes fadeInFilter {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .filter-group {
@@ -553,7 +683,9 @@
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Modal Backdrop and Box */
@@ -592,8 +724,15 @@
     }
 
     @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .modal-header {
@@ -626,7 +765,7 @@
     }
 
     /* Modal form container layout */
-    .modal-card > form {
+    .modal-card>form {
       display: flex;
       flex-direction: column;
       flex: 1 1 auto;
@@ -842,8 +981,15 @@
     }
 
     @keyframes toastIn {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
 
     .toast.success {
@@ -894,15 +1040,27 @@
       .links-grid {
         grid-template-columns: 1fr;
       }
+
       header h1 {
         font-size: 1.8rem;
       }
+
       .top-nav {
         justify-content: center;
       }
     }
+
+    @media (max-width: 480px) {
+      .search-filter-toggle-btn .filter-btn-text {
+        display: none;
+      }
+      .search-input {
+        padding-right: 3.5rem;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
     <!-- Top Bar: only shown when logged in as Admin -->
@@ -922,27 +1080,73 @@
 
     <!-- Header -->
     <header>
-      <h1>Curated Links & Resources</h1>
-      <p>Browse links with previews and descriptions stored on Cloud Firestore.</p>
+      <h1>Arirama Selvam M's Links & Resources</h1>
+      <p>Browse links with previews and descriptions</p>
     </header>
 
+    <!-- Social / External Profile Links -->
+    <nav class="header-social-links" aria-label="Social and portfolio links">
+      <a href="https://github.com/AriProject9787" target="_blank" rel="noopener noreferrer"
+        class="social-link-btn btn-github" title="GitHub" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+      </a>
+
+      <a href="https://ariproject9787.github.io/portfolio/" target="_blank" rel="noopener noreferrer"
+        class="social-link-btn btn-portfolio" title="Portfolio" aria-label="Portfolio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </a>
+
+      <a href="mailto:ariofficial9787@gmail.com"
+        class="social-link-btn btn-gmail" title="Gmail (ariofficial9787@gmail.com)" aria-label="Gmail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+
+      <a href="https://linkedin.com/in/ariramaselvam" target="_blank" rel="noopener noreferrer"
+        class="social-link-btn btn-linkedin" title="LinkedIn" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.62 1.62 0 1 0 0-3.24 1.62 1.62 0 0 0 0 3.24m1.39 9.74v-8.37H5.07v8.37h2.78z"/>
+        </svg>
+      </a>
+
+      <a href="https://instagram.com/haris984290" target="_blank" rel="noopener noreferrer"
+        class="social-link-btn btn-instagram" title="Instagram" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </nav>
+
     <!-- Search & Filters Toolbar -->
-    <div class="filters-toolbar">
+    <div class="filters-toolbar" id="filtersToolbar">
       <div class="search-wrapper">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Filter links by title, description, or tag..."
-          autocomplete="off"
-        />
+        <input type="text" id="searchInput" class="search-input"
+          placeholder="Filter links by title, description, or tag..." autocomplete="off" />
+        <button type="button" id="toggleFilterBtn" class="search-filter-toggle-btn" title="Toggle filters" aria-label="Toggle filters" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span class="filter-btn-text">Filters</span>
+          <span id="activeFilterBadge" class="filter-badge" style="display: none;">0</span>
+        </button>
       </div>
 
-      <div class="filter-options">
+      <div class="filter-options" id="filterOptions">
         <!-- Filter by Year & Month -->
         <div class="filter-group">
           <div class="filter-item">
@@ -984,7 +1188,8 @@
             <input type="date" id="filterDateTo" class="date-input" title="End date" />
           </div>
 
-          <button type="button" id="clearAllFiltersBtn" class="btn btn-sm" title="Reset all date and month/year filters">
+          <button type="button" id="clearAllFiltersBtn" class="btn btn-sm"
+            title="Reset all date and month/year filters">
             Reset Filters
           </button>
         </div>
@@ -1086,7 +1291,7 @@
       <form id="addLinkForm">
         <div class="modal-body">
           <div id="addLinkError" class="form-error"></div>
-          
+
           <div class="form-group">
             <label for="linkTitle">Title *</label>
             <input type="text" id="linkTitle" class="form-control" placeholder="e.g. MDN Web Docs" required />
@@ -1104,12 +1309,14 @@
 
           <div class="form-group">
             <label for="linkDescription">Description</label>
-            <textarea id="linkDescription" class="form-control" placeholder="Provide a helpful summary for this resource..."></textarea>
+            <textarea id="linkDescription" class="form-control"
+              placeholder="Provide a helpful summary for this resource..."></textarea>
           </div>
 
           <div class="form-group">
             <div class="readme-label-row">
-              <label for="linkReadme" style="margin-bottom:0;">README.md <span class="optional-tag">(Optional)</span></label>
+              <label for="linkReadme" style="margin-bottom:0;">README.md <span
+                  class="optional-tag">(Optional)</span></label>
               <div class="readme-actions">
                 <label for="linkReadmeFile" class="btn-file-upload" title="Upload a Markdown file (.md, .txt)">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1120,25 +1327,31 @@
                   <span>Upload .md</span>
                 </label>
                 <input type="file" id="linkReadmeFile" accept=".md,.markdown,.txt" style="display: none;" />
-                <button type="button" id="clearReadmeBtn" class="btn-clear-readme" style="display: none;" title="Clear README">
+                <button type="button" id="clearReadmeBtn" class="btn-clear-readme" style="display: none;"
+                  title="Clear README">
                   &times; Clear
                 </button>
               </div>
             </div>
-            <textarea id="linkReadme" class="form-control readme-textarea" placeholder="# Project Title&#10;&#10;Write markdown documentation or upload a .md file..."></textarea>
+            <textarea id="linkReadme" class="form-control readme-textarea"
+              placeholder="# Project Title&#10;&#10;Write markdown documentation or upload a .md file..."></textarea>
             <div id="readmeFileInfo" class="readme-file-info" style="display: none;"></div>
-            <p class="file-input-help">Optional: Provide Markdown documentation. If added, it displays in fullScreenlink.html with full README style.</p>
+            <p class="file-input-help">Optional: Provide Markdown documentation. If added, it displays in
+              fullScreenlink.html with full README style.</p>
           </div>
 
           <div class="form-group">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-              <label for="linkImageFile" style="margin-bottom: 0;">Card Image <span class="optional-tag">(Optional)</span></label>
-              <button type="button" id="removeImageBtn" class="btn-clear-readme" style="display: none;" title="Remove selected image">
+              <label for="linkImageFile" style="margin-bottom: 0;">Card Image <span
+                  class="optional-tag">(Optional)</span></label>
+              <button type="button" id="removeImageBtn" class="btn-clear-readme" style="display: none;"
+                title="Remove selected image">
                 &times; Remove
               </button>
             </div>
             <input type="file" id="linkImageFile" class="form-control" accept="image/*" />
-            <p class="file-input-help">Optional: Select an image for the card preview. If skipped, a clean compact view is used.</p>
+            <p class="file-input-help">Optional: Select an image for the card preview. If skipped, a clean compact view
+              is used.</p>
             <div id="imagePreviewContainer" class="image-preview-container">
               <img id="imagePreview" alt="Image preview" />
             </div>
@@ -1158,24 +1371,24 @@
   <!-- Firebase Modular SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { 
-      getAuth, 
-      signInWithEmailAndPassword, 
-      signOut, 
-      onAuthStateChanged 
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { 
-      getFirestore, 
-      collection, 
-      addDoc, 
-      deleteDoc, 
-      doc, 
-      onSnapshot, 
-      query, 
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
       orderBy,
       where,
       getDocs,
-      serverTimestamp 
+      serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // 1. Firebase Configuration
@@ -1706,23 +1919,103 @@
       return true;
     }
 
+    // Filter Visibility & Active Badges
+    const filtersToolbar = document.getElementById("filtersToolbar");
+    const filterOptions = document.getElementById("filterOptions");
+    const toggleFilterBtn = document.getElementById("toggleFilterBtn");
+    const activeFilterBadge = document.getElementById("activeFilterBadge");
+
+    function updateActiveFilterBadge() {
+      if (!activeFilterBadge || !toggleFilterBtn) return;
+      let count = 0;
+      if (filterYearSelect && filterYearSelect.value) count++;
+      if (filterMonthSelect && filterMonthSelect.value !== "") count++;
+      if (filterDateFrom && filterDateFrom.value) count++;
+      if (filterDateTo && filterDateTo.value) count++;
+
+      if (count > 0) {
+        activeFilterBadge.textContent = count;
+        activeFilterBadge.style.display = "inline-block";
+        toggleFilterBtn.classList.add("has-active-filters");
+      } else {
+        activeFilterBadge.style.display = "none";
+        toggleFilterBtn.classList.remove("has-active-filters");
+      }
+    }
+
+    function openFilterOptions() {
+      if (!filterOptions || !toggleFilterBtn) return;
+      filterOptions.classList.add("show");
+      toggleFilterBtn.classList.add("active");
+      toggleFilterBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeFilterOptions() {
+      if (!filterOptions || !toggleFilterBtn) return;
+      filterOptions.classList.remove("show");
+      toggleFilterBtn.classList.remove("active");
+      toggleFilterBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function toggleFilterOptions() {
+      if (!filterOptions) return;
+      if (filterOptions.classList.contains("show")) {
+        closeFilterOptions();
+      } else {
+        openFilterOptions();
+      }
+    }
+
+    // Show filter options on clicking or focusing search input
+    if (searchInput) {
+      searchInput.addEventListener("focus", openFilterOptions);
+      searchInput.addEventListener("click", openFilterOptions);
+    }
+
+    // Toggle button handler
+    if (toggleFilterBtn) {
+      toggleFilterBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleFilterOptions();
+      });
+    }
+
+    // Close when clicking outside of filters toolbar
+    document.addEventListener("click", (e) => {
+      if (filtersToolbar && !filtersToolbar.contains(e.target)) {
+        closeFilterOptions();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && filterOptions && filterOptions.classList.contains("show")) {
+        closeFilterOptions();
+      }
+    });
+
     // Filter Listeners
     [filterYearSelect, filterMonthSelect, filterDateFrom, filterDateTo].forEach(el => {
+      if (!el) return;
       el.addEventListener("change", () => {
         currentPage = 1;
+        updateActiveFilterBadge();
         filterAndRender();
       });
     });
 
-    clearAllFiltersBtn.addEventListener("click", () => {
-      filterYearSelect.value = "";
-      filterMonthSelect.value = "";
-      filterDateFrom.value = "";
-      filterDateTo.value = "";
-      searchInput.value = "";
-      currentPage = 1;
-      filterAndRender();
-    });
+    if (clearAllFiltersBtn) {
+      clearAllFiltersBtn.addEventListener("click", () => {
+        filterYearSelect.value = "";
+        filterMonthSelect.value = "";
+        filterDateFrom.value = "";
+        filterDateTo.value = "";
+        searchInput.value = "";
+        currentPage = 1;
+        updateActiveFilterBadge();
+        filterAndRender();
+      });
+    }
 
     // Pagination Listeners
     prevPageBtn.addEventListener("click", () => {
@@ -1752,7 +2045,7 @@
     function setupFirestoreListener() {
       try {
         const q = query(collection(db, "links"), orderBy("createdAt", "desc"));
-        
+
         onSnapshot(q, (snapshot) => {
           cachedLinks = snapshot.docs.map(docSnap => ({
             id: docSnap.id,
@@ -1800,7 +2093,7 @@
           hostname = item.url;
         }
 
-        const tagsHtml = (item.tags || []).map(t => 
+        const tagsHtml = (item.tags || []).map(t =>
           `<span class="badge">${escapeHtml(t)}</span>`
         ).join("");
 
@@ -1822,7 +2115,7 @@
               linkIndex: idx,
               readme: item.readme || ""
             }));
-          } catch(e) { console.error("[Render] localStorage write failed for index:", idx, e); }
+          } catch (e) { console.error("[Render] localStorage write failed for index:", idx, e); }
         }
 
         const imageMarkup = hasImage
@@ -1990,11 +2283,12 @@
     }
   </script>
 </body>
+
 </html>
 
 <script>
   // Click handler for card images, titles, and accent bars to open full-screen view
-  document.addEventListener('click', function(event) {
+  document.addEventListener('click', function (event) {
     if (event.target.closest('.btn-card-delete') || event.target.closest('.card-link-anchor')) return;
     const trigger = event.target.closest('.card-image-wrap, .card-title, .card-no-image-accent');
     if (!trigger) return;
