@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link Details — Full Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Marked.js for rendering README markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #0d1117;
+      --bg-card: #161b22;
+      --bg-card-hover: #1f242c;
+      --border-color: #30363d;
+      --border-hover: #58a6ff;
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+      --text-link: #58a6ff;
+      --badge-bg: #21262d;
+      --accent-green: #3fb950;
+      --code-bg: #161b22;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Back button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+      margin-bottom: 1.5rem;
+    }
+    .back-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    /* Hero image */
+    .hero-image {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+      background: #090d13;
+    }
+
+    /* Index badge */
+    .index-badge {
+      display: inline-block;
+      background: var(--text-link);
+      color: #0d1117;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* Title */
+    .detail-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #f0f6fc 30%, #58a6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Meta row */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Tags */
+    .tag {
+      background-color: var(--badge-bg);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Timestamp */
+    .timestamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .timestamp svg { flex-shrink: 0; }
+
+    /* Section Label */
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      margin-top: 1.75rem;
+    }
+
+    /* Description */
+    .description {
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.7;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      word-break: break-word;
+      white-space: pre-line;
+    }
+
+    /* Link box */
+    .link-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.9rem 1.25rem;
+      word-break: break-all;
+    }
+    .link-box a {
+      color: var(--text-link);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .link-box a:hover { text-decoration: underline; }
+    .link-icon { flex-shrink: 0; color: var(--text-muted); }
+
+    /* =========================================
+       GitHub-style README.md File Presentation
+       ========================================= */
+    .readme-card {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-main);
+      overflow: hidden;
+      margin-top: 0.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .readme-header {
+      background: #161b22;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .readme-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .readme-header-icon {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+    }
+
+    .readme-filename {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .readme-badge {
+      font-size: 0.7rem;
+      background: #21262d;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+
+    .btn-copy-raw {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #21262d;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-copy-raw:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+    .btn-copy-raw.copied {
+      color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    /* GitHub Markdown Body Styling */
+    .readme-markdown-body {
+      padding: 2rem 2.25rem;
+      color: #e6edf3;
+      font-size: 0.97rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .readme-markdown-body > *:first-child {
+      margin-top: 0 !important;
+    }
+    .readme-markdown-body > *:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    .readme-markdown-body h1,
+    .readme-markdown-body h2,
+    .readme-markdown-body h3,
+    .readme-markdown-body h4,
+    .readme-markdown-body h5,
+    .readme-markdown-body h6 {
+      color: var(--text-main);
+      font-weight: 600;
+      line-height: 1.35;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .readme-markdown-body h1 {
+      font-size: 1.85rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .readme-markdown-body h2 {
+      font-size: 1.45rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .readme-markdown-body h3 { font-size: 1.25rem; }
+    .readme-markdown-body h4 { font-size: 1.05rem; }
+
+    .readme-markdown-body p {
+      margin-bottom: 1rem;
+      color: #c9d1d9;
+    }
+
+    .readme-markdown-body a {
+      color: var(--text-link);
+      text-decoration: none;
+    }
+    .readme-markdown-body a:hover {
+      text-decoration: underline;
+    }
+
+    .readme-markdown-body strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .readme-markdown-body code {
+      background: rgba(110, 118, 129, 0.4);
+      padding: 0.2em 0.4em;
+      border-radius: 6px;
+      font-size: 85%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      color: #f0f6fc;
+    }
+
+    .readme-markdown-body pre {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1.15rem;
+      margin: 1.15rem 0;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .readme-markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      border: none;
+      font-size: 0.88rem;
+      color: #e6edf3;
+    }
+
+    .readme-markdown-body blockquote {
+      border-left: 4px solid #388bfd;
+      padding: 0.5rem 1rem;
+      margin: 1.15rem 0;
+      color: var(--text-muted);
+      background: rgba(56, 139, 253, 0.05);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .readme-markdown-body blockquote > p:last-child {
+      margin-bottom: 0;
+    }
+
+    .readme-markdown-body ul,
+    .readme-markdown-body ol {
+      padding-left: 1.85rem;
+      margin-bottom: 1rem;
+      color: #c9d1d9;
+    }
+
+    .readme-markdown-body li {
+      margin-bottom: 0.35rem;
+    }
+
+    .readme-markdown-body hr {
+      height: 1px;
+      border: none;
+      background: #30363d;
+      margin: 1.75rem 0;
+    }
+
+    .readme-markdown-body table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+      display: block;
+      overflow-x: auto;
+    }
+
+    .readme-markdown-body th,
+    .readme-markdown-body td {
+      border: 1px solid #30363d;
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+    }
+
+    .readme-markdown-body th {
+      background: #161b22;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .readme-markdown-body tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .readme-markdown-body img {
+      max-width: 100%;
+      border-radius: 6px;
+      margin: 0.5rem 0;
+      border: 1px solid var(--border-color);
+    }
+
+    /* State messages (loading / error) */
+    .state-container {
+      text-align: center;
+      padding: 4rem 1rem;
+    }
+
+    .error-msg {
+      color: #f85149;
+      font-size: 1.1rem;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(88, 166, 255, 0.2);
+      border-top-color: var(--text-link);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 640px) {
+      .detail-title { font-size: 1.6rem; }
+      .hero-image { max-height: 250px; }
+      .readme-markdown-body { padding: 1.25rem 1rem; }
+      .readme-header { padding: 0.65rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <div class="state-container">
+      <div class="spinner"></div>
+      <p style="color: var(--text-muted);">Loading link details...</p>
+    </div>
+  </div>
+
+  <!-- Firebase Modular SDK for realtime / remote fallback -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+      getFirestore, 
+      collection, 
+      query, 
+      where, 
+      getDocs 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDTPpxGyWRX8P5M-sKnpjhXt6bxA-vwWyI",
+      authDomain: "userdata-9787.firebaseapp.com",
+      projectId: "userdata-9787",
+      storageBucket: "userdata-9787.firebasestorage.app",
+      messagingSenderId: "719249234099",
+      appId: "1:719249234099:web:6ab61492dcf746a96578c6",
+      measurementId: "G-DVNEJFWKZ1"
+    };
+
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (e) {
+      console.warn("Firebase initialization skipped or failed:", e);
+    }
+
+    // Configure Marked.js for GitHub Flavored Markdown
+    if (typeof marked !== "undefined" && marked.setOptions) {
+      marked.setOptions({
+        gfm: true,
+        breaks: true
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      const container = document.getElementById("mainContainer");
+
+      // 1. Read index from URL params
+      const params = new URLSearchParams(window.location.search);
+      const index = params.get("index");
+
+      if (!index) {
+        showError("No link index provided.");
+        return;
+      }
+
+      // 2. Try loading from localStorage first (instant response)
+      let data = null;
+      const raw = localStorage.getItem("link_" + index);
+      if (raw) {
+        try {
+          data = JSON.parse(raw);
+        } catch (e) {
+          console.error("Failed to parse cached link data:", e);
+        }
+      }
+
+      // 3. Fallback to Firestore if not found in localStorage
+      if (!data && db) {
+        try {
+          const q = query(collection(db, "links"), where("linkIndex", "==", String(index)));
+          const snap = await getDocs(q);
+          if (!snap.empty) {
+            const docData = snap.docs[0].data();
+            data = {
+              title: docData.title || "",
+              url: docData.url || "",
+              tags: docData.tags || [],
+              description: docData.description || "",
+              imgSrc: docData.imageBase64 || "",
+              timestamp: formatTimestamp(docData.createdAt),
+              linkIndex: String(index),
+              readme: docData.readme || ""
+            };
+            // Cache back into localStorage
+            try {
+              localStorage.setItem("link_" + index, JSON.stringify(data));
+            } catch (err) {}
+          }
+        } catch (dbErr) {
+          console.error("Firestore fetch error:", dbErr);
+        }
+      }
+
+      if (!data) {
+        showError("No data found for index <strong>#" + escapeHtml(index) + "</strong>.");
+        return;
+      }
+
+      // 4. Render Full Screen View
+      renderDetail(data, index);
+    });
+
+    function renderDetail(data, index) {
+      const container = document.getElementById("mainContainer");
+      document.title = (data.title ? data.title + " — " : "") + "Link Details";
+
+      // Build tags HTML
+      const tagsHtml = (data.tags || []).map(t =>
+        '<span class="tag">' + escapeHtml(t) + '</span>'
+      ).join("");
+
+      // Optional README Section: only show if README was provided
+      let readmeHtml = "";
+      const hasReadme = data.readme && data.readme.trim().length > 0;
+
+      if (hasReadme) {
+        let renderedMarkdown = "";
+        try {
+          if (typeof marked !== "undefined" && marked.parse) {
+            renderedMarkdown = marked.parse(data.readme);
+          } else {
+            renderedMarkdown = "<pre><code>" + escapeHtml(data.readme) + "</code></pre>";
+          }
+        } catch (mErr) {
+          renderedMarkdown = "<pre><code>" + escapeHtml(data.readme) + "</code></pre>";
+        }
+
+        readmeHtml = `
+          <div class="section-label">Documentation</div>
+          <div class="readme-card">
+            <div class="readme-header">
+              <div class="readme-header-left">
+                <span class="readme-header-icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.244a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.244a2.25 2.25 0 0 0-1.506.574V15a.75.75 0 0 1-1.5 0v-1.426a2.25 2.25 0 0 0-1.506-.574H.75a.75.75 0 0 1-.75-.75ZM7.497 3.63A2.252 2.252 0 0 0 5.003 2.5H1.5v8.5h3.503c.773 0 1.499.308 2.03.856.24.249.434.54.564.862V3.63ZM8.5 12.718c.13-.322.324-.613.564-.862.53-.548 1.257-.856 2.03-.856h3.406V2.5h-3.494a2.252 2.252 0 0 0-2.5 1.13v9.088Z"></path>
+                  </svg>
+                </span>
+                <span class="readme-filename">README.md</span>
+                <span class="readme-badge">Markdown</span>
+              </div>
+              <button type="button" class="btn-copy-raw" id="copyReadmeBtn" title="Copy raw markdown to clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span class="btn-copy-text">Copy Raw</span>
+              </button>
+            </div>
+            <div class="readme-markdown-body" id="readmeContent">
+              ${renderedMarkdown}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <a href="links.html" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to links
+        </a>
+
+        ${data.imgSrc ? '<img src="' + escapeHtml(data.imgSrc) + '" alt="' + escapeHtml(data.title) + '" class="hero-image" />' : ''}
+
+        <span class="index-badge">INDEX #${escapeHtml(index)}</span>
+        <h1 class="detail-title">${escapeHtml(data.title || "Untitled")}</h1>
+
+        <div class="meta-row">
+          ${tagsHtml}
+          <span class="timestamp">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            ${escapeHtml(data.timestamp || "Recently added")}
+          </span>
+        </div>
+
+        <div class="section-label">Description</div>
+        <div class="description">${escapeHtml(data.description || "No description provided.")}</div>
+
+        <div class="section-label">Link</div>
+        <div class="link-box">
+          <svg class="link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <a href="${escapeHtml(data.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(data.url)}</a>
+        </div>
+
+        ${readmeHtml}
+      `;
+
+      // Copy raw button listener
+      if (hasReadme) {
+        const copyBtn = document.getElementById("copyReadmeBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(data.readme);
+              const textSpan = copyBtn.querySelector(".btn-copy-text");
+              const prev = textSpan.textContent;
+              textSpan.textContent = "Copied!";
+              copyBtn.classList.add("copied");
+              setTimeout(() => {
+                textSpan.textContent = prev;
+                copyBtn.classList.remove("copied");
+              }, 2000);
+            } catch (copyErr) {
+              console.error("Clipboard copy error:", copyErr);
+            }
+          });
+        }
+      }
+    }
+
+    function showError(msg) {
+      const container = document.getElementById("mainContainer");
+      container.innerHTML = `
+        <div class="state-container">
+          <p class="error-msg">${msg}</p>
+          <div style="margin-top: 1.5rem;">
+            <a href="links.html" class="back-btn">← Back to links</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return "Recently added";
+      let date = null;
+      if (typeof ts.toDate === "function") date = ts.toDate();
+      else if (ts.seconds) date = new Date(ts.seconds * 1000);
+      else if (ts instanceof Date) date = ts;
+      else {
+        const parsed = new Date(ts);
+        if (!isNaN(parsed.getTime())) date = parsed;
+      }
+      if (!date) return "Recently added";
+      return date.toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      }) + " at " + date.toLocaleTimeString(undefined, {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
