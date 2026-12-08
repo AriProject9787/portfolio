@@ -184,6 +184,7 @@
             y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
         })(window, document, "clarity", "script", "zjpxw3xhsh");
     </script>
+    <script src="clarity-tracker.js"></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -580,10 +581,10 @@
                                 class="fa-solid fa-book-journal-whills text-purple-400 w-5"></i> Publications</span>
                         <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>
                     </a>
-                    <a href="links.html" onclick="closeMobileDrawer()"
+                    <a href="links.html" onclick="openLinksView(event); closeMobileDrawer();"
                         class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-300 hover:text-cyan-400 hover:bg-slate-900/80 transition-all border border-transparent hover:border-slate-800">
                         <span class="flex items-center gap-3"><i
-                                class="fa-solid fa-book-journal-whills text-purple-400 w-5"></i> Links</span>
+                                class="fa-solid fa-link text-purple-400 w-5"></i> Links</span>
                         <i class="fa-solid fa-chevron-right text-xs text-slate-600"></i>
                     </a>
                     <a href="#contact" onclick="closeMobileDrawer()"
@@ -671,7 +672,7 @@
                 <a href="#projects" class="hover:text-cyanGlow transition-colors">Projects</a>
                 <a href="#certificates" class="hover:text-cyanGlow transition-colors">Certificates</a>
                 <a href="#publications" class="hover:text-cyanGlow transition-colors">Publications</a>
-                <a href="links.html" class="hover:text-cyanGlow transition-colors">Links</a>
+                <a href="links.html" id="navLinksTab" onclick="openLinksView(event)" class="hover:text-cyanGlow transition-colors">Links</a>
                 <a href="#contact" class="hover:text-cyanGlow transition-colors">Contact</a>
             </nav>
 
@@ -695,8 +696,14 @@
         </div>
     </header>
 
+    <!-- Embedded Links & Resources View (keeps portfolio navbar visible) -->
+    <section id="linksIframeView" class="hidden pt-16 w-full h-screen flex flex-col bg-[#0d1117]">
+        <iframe id="linksIframe" title="Arirama Selvam M's Links & Resources"
+            class="w-full flex-1 border-0 bg-[#0d1117]" loading="lazy"></iframe>
+    </section>
+
     <!-- Main Content Container -->
-    <main class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-24">
+    <main id="mainPortfolioContent" class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-24">
 
         <!-- 1. HERO SECTION -->
         <section id="hero" class="relative min-h-[85vh] flex flex-col justify-center items-center text-center pt-8">
@@ -2243,7 +2250,7 @@
     </div>
 
     <!-- 7. ENHANCED FOOTER & PORTFOLIO METRICS -->
-    <footer class="border-t border-slate-800/80 bg-slate-950/70 pt-16 pb-12 text-slate-400 relative">
+    <footer id="mainPortfolioFooter" class="border-t border-slate-800/80 bg-slate-950/70 pt-16 pb-12 text-slate-400 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
             <!-- PORTFOLIO STATS GRID -->
@@ -2363,6 +2370,8 @@
                         <li><a href="#certificates" class="hover:text-cyan-400 transition-colors">Certifications
                                 (15)</a></li>
                         <li><a href="#publications" class="hover:text-cyan-400 transition-colors">Research Papers</a>
+                        </li>
+                        <li><a href="links.html" onclick="openLinksView(event)" class="hover:text-cyan-400 transition-colors">Links &amp; Resources</a>
                         </li>
                         <li><a href="#contact" class="hover:text-cyan-400 transition-colors">Contact Form</a></li>
                         <li><a href="privacy.html" onclick="event.preventDefault(); openPrivacyModal();"
@@ -2793,8 +2802,10 @@
 
             if (isSpeaking) {
                 stopSpeech();
+                window.clarityTracker?.trackEvent("voice_intro_stop");
             } else {
                 if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+                window.clarityTracker?.trackEvent("voice_intro_play");
                 startSpeech();
             }
         }
@@ -2957,6 +2968,7 @@
         /* Project Filtering */
         function filterProjects(category) {
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("project_filter_change", { project_category: category });
 
             const cards = document.querySelectorAll('.proj-card');
             const filterBtns = document.querySelectorAll('.proj-filter-btn');
@@ -3269,11 +3281,13 @@ Persona & Style:
 
         function openTerminal() {
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("cli_terminal_open");
             document.getElementById('terminalModal').classList.remove('hidden');
             document.getElementById('terminalInput').focus();
         }
 
         function closeTerminal() {
+            window.clarityTracker?.trackEvent("cli_terminal_close");
             document.getElementById('terminalModal').classList.add('hidden');
         }
 
@@ -3285,6 +3299,9 @@ Persona & Style:
 
             if (!raw) return;
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("cli_command_run", {
+                cli_command: raw.split(/\s+/)[0].toLowerCase()
+            });
 
             const userLine = document.createElement('p');
             userLine.innerHTML = `<span class="text-cyan-400 font-bold">ari@system:~$</span> <span class="text-white">${escapeHtml(raw)}</span>`;
@@ -3456,6 +3473,7 @@ Persona & Style:
             const subject = formData.get("subject")?.toString().trim() || "";
             const rawMessage = formData.get("message")?.toString().trim() || "";
             const fullMessage = subject ? `[${subject}] ${rawMessage}` : rawMessage;
+            window.clarityTracker?.trackEvent("contact_form_submit", { has_subject: subject ? "yes" : "no" });
 
             try {
                 let firestoreSaved = false;
@@ -3485,6 +3503,7 @@ Persona & Style:
                     status.classList.remove('hidden');
                     status.className = "p-3 rounded-xl text-center text-xs font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
                     status.innerText = "✓ Thank you! Your message has been dispatched and logged successfully.";
+                    window.clarityTracker?.trackEvent("contact_form_success");
                     form.reset();
                 } else {
                     const data = await response.json().catch(() => null);
@@ -3495,11 +3514,13 @@ Persona & Style:
                     status.classList.remove('hidden');
                     status.className = "p-3 rounded-xl text-center text-xs font-mono bg-rose-500/20 text-rose-400 border border-rose-500/40";
                     status.innerText = `✗ ${errorMsg}`;
+                    window.clarityTracker?.trackEvent("contact_form_error");
                 }
             } catch (error) {
                 status.classList.remove('hidden');
                 status.className = "p-3 rounded-xl text-center text-xs font-mono bg-rose-500/20 text-rose-400 border border-rose-500/40";
                 status.innerText = "✗ Network error: Unable to send message. Please try again later.";
+                window.clarityTracker?.trackEvent("contact_form_error");
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `Send Message`;
@@ -3534,6 +3555,7 @@ Persona & Style:
                 if (swipeHint) swipeHint.classList.add('hidden');
             }
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("certificate_view_mode", { cert_view_mode: mode });
         }
 
         function scrollCertificates(direction) {
@@ -3546,6 +3568,7 @@ Persona & Style:
                 container.scrollBy({ left: scrollDistance, behavior: 'smooth' });
             }
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("certificate_scroll", { direction: direction });
         }
 
         function filterCertificates(category) {
@@ -3574,6 +3597,7 @@ Persona & Style:
             if (container) container.scrollTo({ left: 0, behavior: 'smooth' });
 
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("certificate_filter_change", { cert_category: category });
         }
 
         function openCertModal(title, issuer, category, imgSrc, pdfUrl) {
@@ -3591,6 +3615,10 @@ Persona & Style:
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("certificate_modal_open", {
+                cert_title: title,
+                cert_category: category
+            });
         }
 
         function closeCertModal() {
@@ -3630,6 +3658,7 @@ Persona & Style:
             }, 10);
             document.body.style.overflow = 'hidden';
             if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent("mobile_drawer_open");
         }
 
         function closeMobileDrawer() {
@@ -3664,6 +3693,7 @@ Persona & Style:
                 modal.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
                 if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+                window.clarityTracker?.trackEvent("privacy_modal_open");
             }
         }
 
@@ -3681,6 +3711,7 @@ Persona & Style:
                 modal.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
                 if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+                window.clarityTracker?.trackEvent("terms_modal_open");
             }
         }
 
@@ -3708,6 +3739,7 @@ Persona & Style:
                 window.firebaseTracker.trackDownload();
                 window.firebaseTracker.trackEvent();
             }
+            window.clarityTracker?.trackEvent("resume_download", { resume_role: "python_developer" });
             showToast("✓ Downloading Arirama Selvam's Python Developer Resume (PDF)...");
         }
 
@@ -3737,6 +3769,83 @@ Persona & Style:
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateY(10px)';
             }, 3500);
+        }
+
+        /* =========================================================
+           EMBEDDED LINKS.HTML IFRAME VIEW (WITH PORTFOLIO NAVBAR)
+           ========================================================= */
+        function openLinksView(e, skipHashUpdate) {
+            if (e) e.preventDefault();
+            const iframeView = document.getElementById('linksIframeView');
+            const iframe = document.getElementById('linksIframe');
+            const mainContent = document.getElementById('mainPortfolioContent');
+            const mainFooter = document.getElementById('mainPortfolioFooter');
+            const navTab = document.getElementById('navLinksTab');
+            if (!iframeView || !iframe || !mainContent) return;
+
+            if (!iframe.getAttribute('src')) {
+                iframe.setAttribute('src', 'links.html');
+            }
+
+            mainContent.classList.add('hidden');
+            if (mainFooter) mainFooter.classList.add('hidden');
+            iframeView.classList.remove('hidden');
+            if (navTab) {
+                navTab.classList.add('text-cyanGlow', 'font-semibold');
+            }
+            window.scrollTo({ top: 0, behavior: 'auto' });
+
+            if (!skipHashUpdate && window.location.hash !== '#links') {
+                history.pushState(null, '', '#links');
+            }
+
+            if (window.firebaseTracker) window.firebaseTracker.trackEvent();
+            window.clarityTracker?.trackEvent('links_iframe_open');
+        }
+
+        function closeLinksView() {
+            const iframeView = document.getElementById('linksIframeView');
+            const mainContent = document.getElementById('mainPortfolioContent');
+            const mainFooter = document.getElementById('mainPortfolioFooter');
+            const navTab = document.getElementById('navLinksTab');
+            if (!iframeView || !mainContent || iframeView.classList.contains('hidden')) return;
+
+            iframeView.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            if (mainFooter) mainFooter.classList.remove('hidden');
+            if (navTab) {
+                navTab.classList.remove('text-cyanGlow', 'font-semibold');
+            }
+
+            window.clarityTracker?.trackEvent('links_iframe_close');
+        }
+
+        // Return to portfolio main view whenever any section (#...) link is clicked
+        document.addEventListener('click', (e) => {
+            const anchor = e.target.closest('a[href^="#"]');
+            if (!anchor) return;
+            const hash = anchor.getAttribute('href');
+            if (!hash || hash === '#links') return;
+            const iframeView = document.getElementById('linksIframeView');
+            if (iframeView && !iframeView.classList.contains('hidden')) {
+                closeLinksView();
+                const targetEl = document.querySelector(hash);
+                if (targetEl) {
+                    setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth' }), 30);
+                }
+            }
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#links') {
+                openLinksView(null, true);
+            } else {
+                closeLinksView();
+            }
+        });
+
+        if (window.location.hash === '#links') {
+            openLinksView(null, true);
         }
     </script>
 </body>

@@ -457,18 +457,25 @@
       justify-content: space-between;
       gap: 0.4rem;
       margin-bottom: 0.4rem;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow: hidden;
     }
 
     .card-tags {
+      position: relative;
       display: flex;
       gap: 0.35rem;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .card-timestamp {
       display: inline-flex;
       align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
       gap: 0.3rem;
       font-size: 0.72rem;
       color: var(--text-muted);
@@ -483,6 +490,8 @@
       padding: 0.15rem 0.5rem;
       border-radius: 9999px;
       border: 1px solid var(--border-color);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .card-title {
@@ -1059,6 +1068,15 @@
       }
     }
   </style>
+  <!-- Microsoft Clarity Analytics -->
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "zjpxw3xhsh");
+    </script>
+    <script src="clarity-tracker.js"></script>
 </head>
 
 <body>
@@ -1961,8 +1979,10 @@
       if (!filterOptions) return;
       if (filterOptions.classList.contains("show")) {
         closeFilterOptions();
+        window.clarityTracker?.trackEvent("links_filter_toggle", { state: "closed" });
       } else {
         openFilterOptions();
+        window.clarityTracker?.trackEvent("links_filter_toggle", { state: "open" });
       }
     }
 
@@ -2001,6 +2021,11 @@
         currentPage = 1;
         updateActiveFilterBadge();
         filterAndRender();
+        window.clarityTracker?.trackEvent("links_filter_change", {
+          filter_year: filterYearSelect.value || "all",
+          filter_month: filterMonthSelect.value || "all",
+          has_date_range: (filterDateFrom.value || filterDateTo.value) ? "yes" : "no"
+        });
       });
     });
 
@@ -2014,6 +2039,7 @@
         currentPage = 1;
         updateActiveFilterBadge();
         filterAndRender();
+        window.clarityTracker?.trackEvent("links_filter_clear");
       });
     }
 
@@ -2023,6 +2049,7 @@
         currentPage--;
         filterAndRender();
         scrollToGridTop();
+        window.clarityTracker?.trackEvent("links_pagination", { page_number: String(currentPage), direction: "prev" });
       }
     });
 
@@ -2030,6 +2057,7 @@
       currentPage++;
       filterAndRender();
       scrollToGridTop();
+      window.clarityTracker?.trackEvent("links_pagination", { page_number: String(currentPage), direction: "next" });
     });
 
     function scrollToGridTop() {
@@ -2163,6 +2191,9 @@
         `;
       }).join("");
 
+      // Hide overflowing tags so only one line of complete tags is shown on cards
+      hideOverflowingCardTags();
+
       // Render Pagination UI
       renderPagination(totalFilteredCount, totalPages);
 
@@ -2188,6 +2219,23 @@
         });
       });
     }
+
+    function hideOverflowingCardTags() {
+      document.querySelectorAll(".card-tags").forEach(container => {
+        const badges = Array.from(container.querySelectorAll(".badge"));
+        badges.forEach(b => { b.style.display = ""; });
+        const maxWidth = container.clientWidth;
+        if (maxWidth <= 0) return;
+        badges.forEach((b, idx) => {
+          const rightEdge = b.offsetLeft + b.offsetWidth;
+          if (idx > 0 && rightEdge > maxWidth) {
+            b.style.display = "none";
+          }
+        });
+      });
+    }
+
+    window.addEventListener("resize", hideOverflowingCardTags);
 
     function renderPagination(totalCount, totalPages) {
       if (totalCount <= ITEMS_PER_PAGE && totalPages <= 1) {
@@ -2226,6 +2274,7 @@
           currentPage = Number(btn.getAttribute("data-page"));
           filterAndRender();
           scrollToGridTop();
+          window.clarityTracker?.trackEvent("links_pagination", { page_number: String(currentPage), direction: "page" });
         });
       });
     }
@@ -2267,9 +2316,17 @@
       renderLinks(paginatedLinks, totalFilteredCount, totalPages);
     }
 
+    let searchTrackTimer = null;
     searchInput.addEventListener("input", () => {
       currentPage = 1;
       filterAndRender();
+      clearTimeout(searchTrackTimer);
+      const q = searchInput.value.trim();
+      if (q.length >= 2) {
+        searchTrackTimer = setTimeout(() => {
+          window.clarityTracker?.trackEvent("links_search", { search_term: q.slice(0, 60) });
+        }, 600);
+      }
     });
 
     function escapeHtml(str) {
@@ -2282,20 +2339,24 @@
         .replace(/'/g, "&#039;");
     }
   </script>
+  <script>
+    // Click handler for card images, titles, and accent bars to open full-screen view
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.btn-card-delete') || event.target.closest('.card-link-anchor')) return;
+      const trigger = event.target.closest('.card-image-wrap, .card-title, .card-no-image-accent');
+      if (!trigger) return;
+      const card = trigger.closest('.link-card');
+      if (!card) return;
+      const idx = card.getAttribute('data-index');
+      if (!idx) return;
+      const titleEl = card.querySelector('.card-title');
+      window.clarityTracker?.trackEvent("link_card_detail_open", {
+        link_index: idx,
+        link_title: titleEl ? titleEl.textContent.replace(/→/g, "").trim() : ""
+      });
+      window.location.href = 'fullScreenlink.html?index=' + encodeURIComponent(idx);
+    });
+  </script>
 </body>
 
 </html>
-
-<script>
-  // Click handler for card images, titles, and accent bars to open full-screen view
-  document.addEventListener('click', function (event) {
-    if (event.target.closest('.btn-card-delete') || event.target.closest('.card-link-anchor')) return;
-    const trigger = event.target.closest('.card-image-wrap, .card-title, .card-no-image-accent');
-    if (!trigger) return;
-    const card = trigger.closest('.link-card');
-    if (!card) return;
-    const idx = card.getAttribute('data-index');
-    if (!idx) return;
-    window.location.href = 'fullScreenlink.html?index=' + encodeURIComponent(idx);
-  });
-</script>
